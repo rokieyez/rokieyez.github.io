@@ -92,8 +92,10 @@ img{display:block;max-width:100%}
 #navContact b{font-weight:500;color:var(--color-ember-orange);font-size:.6em;vertical-align:.35em;margin-right:5px}
 
 /* ── 첫 화면: 망점 쇼릴 위 큰 제목 ── */
-/* 화면 끝까지 넓히는 음수 여백은 안쪽 .stage 에 — #front 를 화면에 붙잡을(GSAP pin) 때 바깥 여백은 본문 폭으로 줄어든다 */
-#front .stage{margin:0 calc(var(--gutter) * -1);position:relative;display:grid;place-items:center;height:clamp(420px,calc(100svh - 112px),820px);overflow:hidden;background:var(--color-parchment)}
+/* 화면 끝까지 넓히는 음수 여백은 안쪽 .stage 에 — #front 를 화면에 붙잡을(GSAP pin) 때 바깥 여백은 본문 폭으로 줄어든다.
+   넓은 화면은 머리띠(49px) 아래를 끝까지 채운다 — 붙잡혀 있는 동안 아래 검은 띠가 안 보여서, 덜 채우면 빈 종이가 남는다.
+   --vw 는 스크롤 막대를 뺀 실제 화면 폭(스크립트가 넣는다). 본문 폭(1440)보다 큰 모니터에서도 양옆이 남지 않는다 */
+#front .stage{margin:0 calc(50% - var(--vw,100vw) / 2);position:relative;display:grid;place-items:center;height:max(420px,calc(100svh - 49px));overflow:hidden;background:var(--color-parchment)}
 #front canvas,#front video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* WebGL 이 없으면 망점 대신 옅은 흑백 영상을 그대로 보인다 */
 #front video{filter:grayscale(1) contrast(1.05);opacity:.45}
@@ -106,10 +108,10 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:no-preference){
   #front h2{-webkit-mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + 1px)) 0 0/8px 8px;mask:radial-gradient(circle,#000 var(--dot),transparent calc(var(--dot) + 1px)) 0 0/8px 8px;animation:print 1.6s cubic-bezier(.45,.05,.55,.95) .25s both}
 }
-#front h2{position:relative;pointer-events:none;-webkit-user-select:none;user-select:none;font-size:clamp(64px,10.5vw,168px);text-align:center;text-shadow:0 0 3px var(--color-parchment),0 0 22px var(--color-parchment)}
+#front h2{position:relative;pointer-events:none;-webkit-user-select:none;user-select:none;font-size:clamp(64px,min(10.5vw,26svh),240px);text-align:center;text-shadow:0 0 3px var(--color-parchment),0 0 22px var(--color-parchment)}
 
 /* ── 검은 띠 배너 ── */
-.banner{background:var(--color-ink-black);color:var(--color-parchment);overflow:hidden;margin:0 calc(var(--gutter) * -1)}
+.banner{background:var(--color-ink-black);color:var(--color-parchment);overflow:hidden;margin:0 calc(50% - var(--vw,100vw) / 2)}
 .banner p{font-size:clamp(96px,27vw,420px);line-height:.73;letter-spacing:-.06em;text-align:center;padding:.06em 0 .02em;white-space:nowrap}
 
 /* ── 소개(첫 글자 크게) ── */
@@ -153,7 +155,9 @@ img{display:block;max-width:100%}
 /* 칸 사이 세로 괘선 — 위쪽 틈(28px)까지 올려 제목 아랫줄·윗줄 칸과 이어지게, 신문 단 나누기처럼 */
 .work::before{content:'';position:absolute;top:-29px;bottom:0;left:calc(var(--col-gap) / -2);border-left:1px solid var(--color-ink-black)}
 .work:nth-child(3n+1)::before{display:none}
-.work .th{position:relative;display:block;overflow:hidden}  /* 썸네일 시차(GSAP)로 커진 그림이 칸 밖으로 안 나가게 */
+.work .th{position:relative;display:block;overflow:hidden}  /* 시차(GSAP)로 커진 그림이 칸 밖으로 안 나가게 */
+.work .mv{position:relative;display:block}  /* 정지 그림과 미리보기 영상이 한 몸으로 움직인다 — 따로 놀면 올릴 때 화면이 튄다 */
+.work .th .new{position:absolute;left:8px;top:8px;margin:0;padding:4px 6px 3px;line-height:1}
 /* 영상 길이 — 썸네일 오른쪽 아래 작은 먹 딱지 */
 .work .len{position:absolute;right:8px;bottom:8px;padding:4px 6px 3px;border-radius:var(--radius-tags);background:var(--color-ink-black);color:var(--color-parchment);font-style:normal;font-size:12px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 /* 마우스를 올리면 그 작업의 몇 초가 소리 없이 돈다(스크립트가 previews/<ID>.mp4 를 붙인다) */
@@ -231,9 +235,9 @@ footer .r{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
   .work:nth-child(3n+1)::before{display:block}
   .work:nth-child(2n+1)::before{display:none}
   #steps{grid-template-columns:1fr}
-  #steps li{border-left:0;border-top:1px solid var(--color-ink-black);padding:18px 0;display:grid;grid-template-columns:72px 1fr;column-gap:14px}
+  #steps li{border-left:0;border-top:1px solid var(--color-ink-black);padding:18px 0;display:grid;grid-template-columns:88px 1fr;column-gap:14px}
   #steps li:first-child{border-top:0}
-  #steps i{font-size:64px;grid-row:span 2;margin:0}
+  #steps i{font-size:60px;white-space:nowrap;grid-row:span 2;margin:0}  /* 칸이 좁으면 01 이 0 과 1 로 꺾인다 */
   .shead{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:600px){
@@ -280,7 +284,7 @@ footer .r{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .banner p.flow{display:flex;width:max-content;text-align:left}
 .banner p.flow span{padding-right:.22em}
 /* 제작 과정 필름: 칸을 화면에 붙잡고 옆으로 넘긴다 */
-#process.film{overflow:hidden}
+#process.film{overflow:hidden;padding-bottom:var(--section-gap)}  /* 필름 바로 밑이 MEDIA 검은 띠라, 종이 한 줄을 남겨야 한 덩어리로 안 뭉친다 */
 .film #steps{display:flex;width:max-content;margin:0;border:0;position:relative;padding:30px 0;background:var(--color-ink-black);color:var(--color-parchment)}
 .film #steps::before,.film #steps::after{content:'';position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,var(--color-parchment) 0 16px,transparent 16px 34px)}
 .film #steps::before{top:10px}
@@ -457,7 +461,9 @@ const CONFIG = {
   // date 는 영상을 올린 날(작품 쪽·검색엔진용). len 은 영상 길이(카드 썸네일 오른쪽 아래에 나온다). 비우면 안 나온다.
   // 작품을 더하거나 고치면 tools/build-work.mjs 로 작품 쪽을 다시 짓는다.
   // cat 은 카드 아래 작은 글씨로 나오는 분류다. meta(채널명)는 적어만 두고 화면에는 내보이지 않는다.
-  // 맨 위 = 쇼릴 칸의 첫 편(NEW 딱지). 쇼릴 칸에 크게 나오므로 아래 작업물 목록에는 둘째부터 나온다.
+  // 맨 위 = 쇼릴 칸의 첫 편. 쇼릴 칸에 크게 나오므로 아래 작업물 목록에는 둘째부터 나온다.
+  // NEW 딱지는 순서와 상관없이 date 가 가장 늦은 작품에 저절로 붙는다.
+  // 카드 그림은 previews/<유튜브 ID>.jpg(영상 속 실제 장면, previews/build.sh 가 만든다). 없으면 유튜브 썸네일로 물러난다.
   works: [
     {slug: 'yang-geoje', title: '작가가 직접 말아주는 전시회 - 양정화 작가 | 더쇼머스트고온 : 거제', meta: '이건음악회 Eagon Concert', cat: '문화·예술', src: 'https://youtu.be/Q_pYmeZIxwc', len: '10:20', date: '2026-01-09', desc: '경남 거제의 복합문화공간 아그네스 파크에서 열린 이동형 전시 「더쇼머스트고온: 거제」 현장을 담은 영상입니다. 드로잉·설치·조각을 넘나드는 양정화 작가가 직접 작품과 작업 세계를 들려줍니다.'},
     {slug: 'us-stablecoin', title: '미국은 돈줄을 찾아냈다! 이제 조용한 회복이 옵니다 / 오태민 교수 (3부)', meta: '와이스트릿', cat: '교양·정보', src: 'https://youtu.be/s34Y-OtT9Kk', len: '28:14', date: '2026-12-02', desc: '오태민 한양대학교 교수와 함께 미국이 전 세계 코인 시장의 돈을 노리는 이유와 달러 스테이블코인, 은행과 증권사의 앞날을 짚는 대담 영상입니다.'},
@@ -515,6 +521,9 @@ $('#stampSun').innerHTML = Array.from({length: 24}, (_, i) => {
   const a = i * Math.PI / 12, r1 = i % 2 ? 30 : 26;
   return `<line x1="${50 + 20 * Math.cos(a)}" y1="${50 + 20 * Math.sin(a)}" x2="${50 + (r1 + 16) * Math.cos(a)}" y2="${50 + (r1 + 16) * Math.sin(a)}" stroke="#c03f13" stroke-width="2.200"/>`;
 }).join('') + `<circle cx="50" cy="50" r="18" fill="#c03f13"/><g transform="translate(38 45) scale(${24 / 548})"><path fill="#e2dedb" fill-rule="evenodd" d="${LOGO_PATH}"/></g>`;
+
+// 화면 끝까지 까는 칸(첫 화면·검은 띠)의 폭. CSS 의 100vw 는 스크롤 막대까지 세서 옆으로 밀리므로 실제 폭을 재서 넣는다
+{ const r = document.documentElement, set = () => r.style.setProperty('--vw', r.clientWidth + 'px'); set(); if (window.ResizeObserver) new ResizeObserver(set).observe(r); else addEventListener('resize', set); }
 
 // ── 내용 채우기 ──
 $('#aboutText').textContent = CONFIG.about;
@@ -576,6 +585,8 @@ function bigImg(im, w){
   im.onload = () => { if (im.naturalWidth <= 120) { im.onload = null; im.src = thumbOf(w); } };
   im.src = thumbOf(w, true);
 }
+// 가장 최근에 올린 작품 — NEW 딱지가 붙는다
+const NEWEST = CONFIG.works.reduce((a, w, i, all) => (w.date || '') > (all[a].date || '') ? i : a, 0), NEW = '<span class="new">NEW</span>';
 const tv = $('#tv'), embed = $('#embed');
 let ch = 0;
 // 작품 주소 이름: slug, 없으면 유튜브 ID
@@ -585,7 +596,7 @@ function tune(i, play, mark){
   const w = CONFIG.works[ch], k = keyOf(w);
   $('#workLink').hidden = !parseYT(w.src); $('#workLink').href = `/work/${k}/`;
   $('#nowNo').textContent = String(ch + 1).padStart(2, '0');
-  $('#nowTitle').innerHTML = esc(w.title) + (ch === 0 ? '<span class="new">NEW</span>' : ''); $('#nowMeta').textContent = `${w.cat || ''} · ${ch + 1}/${CONFIG.works.length}`;
+  $('#nowTitle').innerHTML = esc(w.title) + (ch === NEWEST ? NEW : ''); $('#nowMeta').textContent = `${w.cat || ''} · ${ch + 1}/${CONFIG.works.length}`;
   embed.innerHTML = ''; tv.classList.remove('embed');
   bigImg($('#poster'), w);
   if (play) start();
@@ -632,7 +643,7 @@ addEventListener('load', fromHash);
 // 화면에선 안 보이고(그림도 안 받는다), 인쇄할 때만 나타난다
 { const w = CONFIG.works[0], el = document.createElement('section');
   el.id = 'plead'; el.className = 'print-only'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<img alt="" loading="lazy"><div><div class="no">01</div><h3 class="mid">${esc(w.title)}<span class="new">NEW</span></h3><p class="cap">${esc([w.cat, w.len].filter(Boolean).join(' · '))}</p></div>`;
+  el.innerHTML = `<img alt="" loading="lazy"><div><div class="no">01</div><h3 class="mid">${esc(w.title)}${NEWEST === 0 ? NEW : ''}</h3><p class="cap">${esc([w.cat, w.len].filter(Boolean).join(' · '))}</p></div>`;
   bigImg(el.querySelector('img'), w); $('#reel').after(el); }
 
 // ── 작업물 ──
@@ -647,7 +658,7 @@ function preview(card, on){
     ['muted', 'playsinline'].forEach(k => v.setAttribute(k, '')); v.setAttribute('aria-hidden', 'true');
     v.onerror = () => { delete card.dataset.pv; v.remove(); };
     v.onplaying = () => { if (card.matches(':hover') || card.classList.contains('lit')) v.classList.add('on'); };
-    v.src = `previews/${card.dataset.pv}.mp4`; card.querySelector('.th').append(v);
+    v.src = `previews/${card.dataset.pv}.mp4`; card.querySelector('.mv').append(v);
   }
   if (!v) return;
   if (on) v.play().catch(() => {});
@@ -660,8 +671,9 @@ CONFIG.works.forEach((w, i) => {
   const t = thumbOf(w), y = parseYT(w.src), b = document.createElement(y ? 'a' : 'button');
   b.className = 'work' + (i > SHOW ? ' more' : ''); b.title = w.title;
   if (y) { b.dataset.pv = y.id; b.href = `/work/${keyOf(w)}/`; }
-  b.innerHTML = `<span class="th">${t ? `<img loading="lazy" alt="" src="${t}">` : '<span class="blank"></span>'}${w.len ? `<i class="len">${esc(w.len)}</i>` : ''}</span>`
+  b.innerHTML = `<span class="th"><span class="mv">${t ? `<img loading="lazy" alt="" src="previews/${y.id}.jpg">` : '<span class="blank"></span>'}</span>${i === NEWEST ? NEW : ''}${w.len ? `<i class="len">${esc(w.len)}</i>` : ''}</span>`
     + `<div><b>${esc(w.title)}</b><span class="cap">${esc(w.cat || '')} · ${String(i + 1).padStart(2, '0')}</span></div>`;
+  if (t) b.querySelector('img').onerror = e => { e.target.onerror = null; e.target.src = t; };  // 아직 장면을 안 뽑은 새 작품
   b.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); playWork(i, b); };  // ⌘·Ctrl·Shift 누르고 누르면 브라우저 몫(새 탭·창)
   b.onmouseenter = () => preview(b, true); b.onmouseleave = () => preview(b, false);
   $('#workList').append(b);
@@ -717,7 +729,7 @@ function motion(){
       const dist = () => steps.scrollWidth - proc.clientWidth;
       gsap.to(steps, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: proc, start: mh, end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true}});
       // ⑧ 썸네일 시차: 칸 안의 그림이 스크롤보다 조금 느리게 흐른다
-      gsap.utils.toArray('.work img').forEach(im => gsap.fromTo(im, {yPercent: -6, scale: 1.14}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true}}));
+      gsap.utils.toArray('.work .mv').forEach(im => gsap.fromTo(im, {yPercent: -3.5, scale: 1.08}, {yPercent: 3.5, ease: 'none', scrollTrigger: {trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true}}));
     } else {
       gsap.from('#steps li', {y: 28, opacity: 0, duration: .8, ease: 'power3.out', stagger: .09, scrollTrigger: {trigger: '#steps', start: 'top 85%', once: true}});
     }
@@ -744,7 +756,7 @@ function motion(){
     // ⑥ 카드 → 쇼릴: 누른 카드의 썸네일이 쇼릴 칸 자리로 날아가 커지고, 닿으면 영상이 튼다(페이지도 같이 내려간다)
     fx.fly = (i, card) => {
       const th = card && card.querySelector('.th img'); if (!th) return false;
-      const a = th.parentNode.getBoundingClientRect(), r = tv.getBoundingClientRect(), root = document.documentElement;
+      const a = th.closest('.th').getBoundingClientRect(), r = tv.getBoundingClientRect(), root = document.documentElement;
       const y0 = scrollY, y1 = Math.max(0, Math.min(root.scrollHeight - innerHeight, y0 + r.top + r.height / 2 - innerHeight / 2));
       const g = new Image(); g.src = th.currentSrc || th.src; g.alt = ''; g.setAttribute('aria-hidden', 'true');
       Object.assign(g.style, {position: 'fixed', zIndex: 60, left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', objectFit: 'cover', background: '#1d1d1b', pointerEvents: 'none'});
