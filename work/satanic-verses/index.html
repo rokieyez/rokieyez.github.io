@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%231d1d1b%22%2F%3E%3Cg%20transform%3D%22translate(8%2022)%20scale(0.08759124087591241)%22%3E%3Cpath%20fill%3D%22%23e2dedb%22%20fill-rule%3D%22evenodd%22%20d%3D%22M125%200H360Q380%200%20380%2020V155Q380%20175%20360%20175C310%20178%20300%20185%20280%20215Q272%20228%20258%20228H20Q0%20228%200%20208V72Q0%2053%2020%2052C70%2050%2080%2042%20100%2012Q108%200%20125%200ZM20%2072h24v22h-24zM20%20111h24v22h-24zM20%20150h24v22h-24zM20%20189h24v22h-24zM336%2015h24v22h-24zM336%2054h24v22h-24zM336%2093h24v22h-24zM336%20132h24v22h-24zM545%2022V144Q545%20166%20526%20155L420%2094Q402%2083%20420%2072L526%2011Q545%200%20545%2022Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Playfair+Display:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;1,8..60,300&family=Noto+Serif+KR:wght@300;500;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Playfair+Display:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,500;1,8..60,300&family=Noto+Serif+KR:wght@300;500;900&display=swap">
 <style>
 /* 대문(index.html)과 같은 지면 — 크림 종이 · 먹 · 주홍 하나 */
 :root{--paper:#e2dedb;--bone:#cdc6be;--ink:#1d1d1b;--charcoal:#605b56;--ember:#c03f13;--gutter:clamp(16px,3vw,36px);
@@ -41,9 +41,11 @@ header .r b{color:var(--ember);font-weight:400;margin-right:4px}
 .kicker{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:10px;margin-top:36px;font-size:15px}
 .kicker b{font-family:"Playfair Display","Noto Serif KR",serif;font-weight:500;letter-spacing:.12em}
 .kicker b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);margin-right:8px;vertical-align:.1em}
-.kicker span{color:var(--charcoal)}
+.kicker span{color:var(--charcoal);font-weight:500}
 /* 작품 제목엔 숫자·기호가 섞여 있어 영문 글꼴로 떨어지면 들쭉날쭉하다 — 한글 명조 하나로 */
 h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,4vw,52px);line-height:1.2;letter-spacing:-.04em;margin:22px 0 26px}
+.ch{display:inline-block}
+h1 .sub{display:block;margin-top:12px;font-weight:500;font-size:.48em;line-height:1.35;letter-spacing:-.02em}
 .player{position:relative;aspect-ratio:16/9;background:var(--ink)}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lede{font-size:20px;line-height:1.5;max-width:36em;margin:26px 0 0}
@@ -53,21 +55,22 @@ h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,4vw,52
 .more{margin-top:64px}
 .more h2{font-family:var(--display);font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.85;letter-spacing:-.04em;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:26px}
 .grid{--col-gap:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px var(--col-gap)}
-.card{position:relative;display:block;text-decoration:none;border-top:1px solid var(--ink);padding-top:14px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;border-top:1px solid var(--ink);padding-top:14px}
 .card::before{content:'';position:absolute;top:-27px;bottom:0;left:calc(var(--col-gap) / -2);border-left:1px solid var(--ink)}
 .card:nth-child(3n+1)::before{display:none}
 .card .th{position:relative;display:block}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink);filter:grayscale(1) contrast(1.06);transition:filter .45s ease}
 .card:hover img,.card:focus-visible img{filter:none}
-.card .len{position:absolute;right:8px;bottom:8px;padding:4px 6px 3px;border-radius:2.88px;background:var(--ink);color:var(--paper);font-style:normal;font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
-.card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:300;font-size:19px;line-height:1.18;margin-top:12px}
-.card:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.card small{display:block;margin-top:8px;font-size:13px;color:var(--charcoal)}
+.card .len{position:absolute;right:8px;bottom:8px;padding:4px 6px 3px;border-radius:2.88px;background:var(--ink);color:var(--paper);font-style:normal;font-weight:500;font-size:13px;line-height:1;font-variant-numeric:tabular-nums}
+.card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:19px;line-height:1.24;margin-top:12px}
+.card .sub{display:block;margin-top:5px;font-size:16px;line-height:1.3}
+.card:hover :is(b,b .ch){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.card small{display:block;margin-top:auto;padding-top:8px;font-size:14px;font-weight:500;color:var(--charcoal)}
 .all{margin-top:26px;font-size:18px}
 footer{border-top:1px solid var(--ink);margin-top:64px;padding:26px 0 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:16px}
-footer .end{font-size:14px;letter-spacing:.3em;color:var(--charcoal)}
+footer .end{font-size:14px;font-weight:500;letter-spacing:.3em;color:var(--charcoal)}
 footer .r{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-footer .biz{color:var(--charcoal);font-size:14px;line-height:1.7;border-top:3px double var(--ink);padding-top:12px;margin-top:6px}
+footer .biz{color:var(--charcoal);font-size:14px;font-weight:500;line-height:1.7;border-top:3px double var(--ink);padding-top:12px;margin-top:6px}
 footer .biz span{white-space:nowrap}
 @media (max-width:760px){
   .grid{grid-template-columns:1fr}
@@ -89,7 +92,7 @@ footer .biz span{white-space:nowrap}
 <main class="page">
   <article>
     <p class="kicker"><b>WORK 03</b><span>교양·정보 · 25:27 · 2026. 11. 10.</span></p>
-    <h1>소설 썼다가 사형선고 받은 살만 루슈디 | &#39;악마의 시&#39; 가 처음 나오던 날</h1>
+    <h1><span class="ch"><span class="ch">소설 썼다가</span> <span class="ch">사형선고 받은</span></span> <span class="ch">살만 루슈디</span><span class="sub"><span class="ch"><span class="ch">&#39;악마의 시&#39; 가</span> <span class="ch">처음 나오던 날</span></span></span></h1>
     <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/dX-IHXV_D64?rel=0&amp;playsinline=1" title="소설 썼다가 사형선고 받은 살만 루슈디 | &#39;악마의 시&#39; 가 처음 나오던 날" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <p class="lede">책이 처음 나오던 날의 이야기를 들려주는 「초판 1쇄」의 살만 루슈디 『악마의 시』 편입니다. 소설 한 권으로 사형선고를 받은 작가가 다른 이름으로 숨어 산 9년과, 33년 뒤의 피습을 다시 책으로 쓰기까지를 따라갑니다.</p>
     <p class="act"><a class="solid" href="/#contact">이런 영상 문의하기</a><a class="tl" href="/#satanic-verses">대문 쇼릴에서 보기</a></p>
@@ -97,9 +100,9 @@ footer .biz span{white-space:nowrap}
   <section class="more" aria-label="다른 작업">
     <h2>MORE WORK!</h2>
     <div class="grid">
-      <a class="card" href="/work/yoon-simdeok/"><span class="th"><img loading="lazy" alt="" src="/previews/eQRXRc4Z0K0.jpg"><i class="len">8:07</i></span><b>현해탄에서 사라진 조선 최초의 소프라노 | 윤심덕을 아십니까</b><small>문화·예술 · 04</small></a>
-      <a class="card" href="/work/inha-418/"><span class="th"><img loading="lazy" alt="" src="/previews/trjaf9PTMcE.jpg"><i class="len">15:58</i></span><b>인하대 건축학 418 클럽 - 40주년 일본나들이</b><small>행사·기록 · 05</small></a>
-      <a class="card" href="/work/yang-solo/"><span class="th"><img loading="lazy" alt="" src="/previews/UfETRtQDOp4.jpg"><i class="len">17:59</i></span><b>선이 머문 자리, 되돌아오는 시간 | 양정화 작가 개인전</b><small>문화·예술 · 06</small></a>
+      <a class="card" href="/work/yoon-simdeok/"><span class="th"><img loading="lazy" alt="" src="/previews/eQRXRc4Z0K0.jpg"><i class="len">8:07</i></span><b><span class="ch">현해탄에서 사라진</span> <span class="ch">조선 최초의 소프라노</span></b><span class="sub"><span class="ch">윤심덕을 아십니까</span></span><small>문화·예술 · 04</small></a>
+      <a class="card" href="/work/inha-418/"><span class="th"><img loading="lazy" alt="" src="/previews/trjaf9PTMcE.jpg"><i class="len">15:58</i></span><b><span class="ch">인하대 건축학</span> <span class="ch">418 클럽</span></b><span class="sub"><span class="ch">40주년 일본나들이</span></span><small>행사·기록 · 05</small></a>
+      <a class="card" href="/work/yang-solo/"><span class="th"><img loading="lazy" alt="" src="/previews/UfETRtQDOp4.jpg"><i class="len">17:59</i></span><b><span class="ch">선이 머문 자리,</span> <span class="ch">되돌아오는 시간</span></b><span class="sub"><span class="ch">양정화 작가 개인전</span></span><small>문화·예술 · 06</small></a>
     </div>
     <p class="all"><a class="tl" href="/work/">작업물 전체 보기 →</a></p>
   </section>

@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%231d1d1b%22%2F%3E%3Cg%20transform%3D%22translate(8%2022)%20scale(0.08759124087591241)%22%3E%3Cpath%20fill%3D%22%23e2dedb%22%20fill-rule%3D%22evenodd%22%20d%3D%22M125%200H360Q380%200%20380%2020V155Q380%20175%20360%20175C310%20178%20300%20185%20280%20215Q272%20228%20258%20228H20Q0%20228%200%20208V72Q0%2053%2020%2052C70%2050%2080%2042%20100%2012Q108%200%20125%200ZM20%2072h24v22h-24zM20%20111h24v22h-24zM20%20150h24v22h-24zM20%20189h24v22h-24zM336%2015h24v22h-24zM336%2054h24v22h-24zM336%2093h24v22h-24zM336%20132h24v22h-24zM545%2022V144Q545%20166%20526%20155L420%2094Q402%2083%20420%2072L526%2011Q545%200%20545%2022Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Playfair+Display:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;1,8..60,300&family=Noto+Serif+KR:wght@300;500;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Playfair+Display:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,500;1,8..60,300&family=Noto+Serif+KR:wght@300;500;900&display=swap">
 <style>
 /* 대문(index.html)과 같은 지면 — 크림 종이 · 먹 · 주홍 하나 */
 :root{--paper:#e2dedb;--bone:#cdc6be;--ink:#1d1d1b;--charcoal:#605b56;--ember:#c03f13;--gutter:clamp(16px,3vw,36px);
@@ -41,9 +41,11 @@ header .r b{color:var(--ember);font-weight:400;margin-right:4px}
 .kicker{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:10px;margin-top:36px;font-size:15px}
 .kicker b{font-family:"Playfair Display","Noto Serif KR",serif;font-weight:500;letter-spacing:.12em}
 .kicker b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);margin-right:8px;vertical-align:.1em}
-.kicker span{color:var(--charcoal)}
+.kicker span{color:var(--charcoal);font-weight:500}
 /* 작품 제목엔 숫자·기호가 섞여 있어 영문 글꼴로 떨어지면 들쭉날쭉하다 — 한글 명조 하나로 */
 h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,4vw,52px);line-height:1.2;letter-spacing:-.04em;margin:22px 0 26px}
+.ch{display:inline-block}
+h1 .sub{display:block;margin-top:12px;font-weight:500;font-size:.48em;line-height:1.35;letter-spacing:-.02em}
 .player{position:relative;aspect-ratio:16/9;background:var(--ink)}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lede{font-size:20px;line-height:1.5;max-width:36em;margin:26px 0 0}
@@ -53,21 +55,22 @@ h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,4vw,52
 .more{margin-top:64px}
 .more h2{font-family:var(--display);font-weight:900;font-size:clamp(44px,5vw,72px);line-height:.85;letter-spacing:-.04em;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:26px}
 .grid{--col-gap:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px var(--col-gap)}
-.card{position:relative;display:block;text-decoration:none;border-top:1px solid var(--ink);padding-top:14px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;border-top:1px solid var(--ink);padding-top:14px}
 .card::before{content:'';position:absolute;top:-27px;bottom:0;left:calc(var(--col-gap) / -2);border-left:1px solid var(--ink)}
 .card:nth-child(3n+1)::before{display:none}
 .card .th{position:relative;display:block}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink);filter:grayscale(1) contrast(1.06);transition:filter .45s ease}
 .card:hover img,.card:focus-visible img{filter:none}
-.card .len{position:absolute;right:8px;bottom:8px;padding:4px 6px 3px;border-radius:2.88px;background:var(--ink);color:var(--paper);font-style:normal;font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
-.card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:300;font-size:19px;line-height:1.18;margin-top:12px}
-.card:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.card small{display:block;margin-top:8px;font-size:13px;color:var(--charcoal)}
+.card .len{position:absolute;right:8px;bottom:8px;padding:4px 6px 3px;border-radius:2.88px;background:var(--ink);color:var(--paper);font-style:normal;font-weight:500;font-size:13px;line-height:1;font-variant-numeric:tabular-nums}
+.card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:19px;line-height:1.24;margin-top:12px}
+.card .sub{display:block;margin-top:5px;font-size:16px;line-height:1.3}
+.card:hover :is(b,b .ch){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.card small{display:block;margin-top:auto;padding-top:8px;font-size:14px;font-weight:500;color:var(--charcoal)}
 .all{margin-top:26px;font-size:18px}
 footer{border-top:1px solid var(--ink);margin-top:64px;padding:26px 0 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:16px}
-footer .end{font-size:14px;letter-spacing:.3em;color:var(--charcoal)}
+footer .end{font-size:14px;font-weight:500;letter-spacing:.3em;color:var(--charcoal)}
 footer .r{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-footer .biz{color:var(--charcoal);font-size:14px;line-height:1.7;border-top:3px double var(--ink);padding-top:12px;margin-top:6px}
+footer .biz{color:var(--charcoal);font-size:14px;font-weight:500;line-height:1.7;border-top:3px double var(--ink);padding-top:12px;margin-top:6px}
 footer .biz span{white-space:nowrap}
 @media (max-width:760px){
   .grid{grid-template-columns:1fr}
@@ -89,7 +92,7 @@ footer .biz span{white-space:nowrap}
 <main class="page">
   <article>
     <p class="kicker"><b>WORK 06</b><span>문화·예술 · 17:59 · 2026. 8. 17.</span></p>
-    <h1>선이 머문 자리, 되돌아오는 시간 | 양정화 작가 개인전</h1>
+    <h1><span class="ch">선이 머문 자리,</span> <span class="ch">되돌아오는 시간</span><span class="sub"><span class="ch">양정화 작가 개인전</span></span></h1>
     <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/UfETRtQDOp4?rel=0&amp;playsinline=1" title="선이 머문 자리, 되돌아오는 시간 | 양정화 작가 개인전" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <p class="lede">연희동 전시 공간 「10의 n승」에서 열린 양정화 작가 개인전 「선이 머문 자리, 되돌아오는 시간」 소개 영상입니다. 심장 박동을 첼로 음악과 4m 드로잉으로 옮긴 작업 과정을 작가의 설명으로 따라갑니다.</p>
     <p class="act"><a class="solid" href="/#contact">이런 영상 문의하기</a><a class="tl" href="/#yang-solo">대문 쇼릴에서 보기</a></p>
@@ -97,9 +100,9 @@ footer .biz span{white-space:nowrap}
   <section class="more" aria-label="다른 작업">
     <h2>MORE WORK!</h2>
     <div class="grid">
-      <a class="card" href="/work/staub/"><span class="th"><img loading="lazy" alt="" src="/previews/u3WpgOFahmo.jpg"><i class="len">7:30</i></span><b>14시간 불 위에 있던 냄비가 아직 살아있습니다 | 요리전문가가 15년을 주구장창 써온 스타우브 이야기</b><small>푸드 · 07</small></a>
-      <a class="card" href="/work/gyechon/"><span class="th"><img loading="lazy" alt="" src="/previews/WGwolr-Q4CM.jpg"><i class="len">5:38</i></span><b>계촌클래식축제 아세요?</b><small>문화·예술 · 08</small></a>
-      <a class="card" href="/work/becoming-friends/"><span class="th"><img loading="lazy" alt="" src="/previews/sdi8azMyPoA.jpg"><i class="len">33:52</i></span><b>친구가 되기까지 (2026)</b><small>단편 · 09</small></a>
+      <a class="card" href="/work/staub/"><span class="th"><img loading="lazy" alt="" src="/previews/u3WpgOFahmo.jpg"><i class="len">7:30</i></span><b><span class="ch"><span class="ch">14시간 불 위에</span> <span class="ch">있던 냄비가</span></span> <span class="ch">아직 살아있습니다</span></b><span class="sub"><span class="ch">요리전문가가 15년을</span> <span class="ch"><span class="ch">주구장창 써온</span> <span class="ch">스타우브 이야기</span></span></span><small>푸드 · 07</small></a>
+      <a class="card" href="/work/gyechon/"><span class="th"><img loading="lazy" alt="" src="/previews/WGwolr-Q4CM.jpg"><i class="len">5:38</i></span><b><span class="ch">계촌클래식축제</span> <span class="ch">아세요?</span></b><small>문화·예술 · 08</small></a>
+      <a class="card" href="/work/becoming-friends/"><span class="th"><img loading="lazy" alt="" src="/previews/sdi8azMyPoA.jpg"><i class="len">33:52</i></span><b><span class="ch">친구가 되기까지</span> <span class="ch">(2026)</span></b><small>단편 · 09</small></a>
     </div>
     <p class="all"><a class="tl" href="/work/">작업물 전체 보기 →</a></p>
   </section>
